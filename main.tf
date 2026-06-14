@@ -7,6 +7,10 @@ module "vpc" {
   availability_zone  = "ap-south-1a"
 
 }
+module "iam" {
+
+  source = "./modules/iam"
+}
 
 module "security_group" {
 
@@ -19,8 +23,8 @@ module "ec2" {
 
   source = "./modules/ec2"
 
-  subnet_id         = module.vpc.public_subnet_id
-  security_group_id = module.security_group.security_group_id
-
-  instance_type = "t2.micro"
+  subnet_id            = module.vpc.public_subnet_id
+  security_group_id    = module.security_group.security_group_id
+  iam_instance_profile = module.iam.instance_profile_name
+  instance_type        = "t2.micro"
 }

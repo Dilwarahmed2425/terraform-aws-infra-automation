@@ -20,6 +20,7 @@ resource "aws_instance" "web_server" {
   vpc_security_group_ids = [
     var.security_group_id
   ]
+  iam_instance_profile = var.iam_instance_profile
 
   user_data = <<-EOF
 #!/bin/bash
